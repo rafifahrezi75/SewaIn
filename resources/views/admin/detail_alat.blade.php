@@ -240,7 +240,9 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach ($data->fotoDetail as $foto)
                 @php
-                    $src = str_starts_with($foto->fotodetail, 'uploads/') ? asset('storage/' . $foto->fotodetail) : asset('storage/uploads/' . $foto->fotodetail);
+                    $src = (str_starts_with($foto->fotodetail, 'uploads/') || str_starts_with($foto->fotodetail, 'alat/'))
+                        ? asset('storage/' . $foto->fotodetail)
+                        : asset('storage/uploads/' . $foto->fotodetail);
                 @endphp
                 <div class="relative overflow-hidden rounded-2xl bg-gray-100 aspect-square shadow-sm border border-gray-100 group">
                     <img src="{{ $src }}"
