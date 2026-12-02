@@ -156,11 +156,11 @@
             <div class="space-y-8 text-left">
                 <div
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white cartoon-border cartoon-shadow-sm text-aksen text-xs font-black uppercase italic">
-                    🚀 Sistem Otomatis 24/7
+                    <i data-lucide="rocket" class="w-4 h-4 text-aksen"></i> Sistem Otomatis 24/7
                 </div>
-                <h1 class="text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] mb-6">
+                <h1 class="text-5xl lg:text-6xl font-black text-slate-900 leading-[1.45] mb-6">
                     Sekarang <br><span
-                        class="text-primary font-black italic bg-yellow-300 cartoon-border cartoon-shadow-sm px-2">Sewa
+                        class="inline-block mt-4 mb-2 text-primary font-black italic bg-yellow-300 cartoon-border cartoon-shadow-sm px-3 pr-4 py-0.5">Sewa
                         Alat Produksi</span> Tanpa Ribet.
                 </h1>
                 <p class="text-slate-600 text-xl font-bold leading-relaxed max-w-lg">

@@ -340,7 +340,7 @@
                     updateBadge(data.total_items);
                     const toast = document.createElement('div');
                     toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[200] bg-yellow-300 cartoon-border cartoon-shadow px-6 py-3 font-black uppercase italic text-xs animate-bounce";
-                    toast.innerText = `🚀 ${qty} Alat Berhasil Di Tambahkan!`;
+                    toast.innerText = `${qty} Alat Berhasil Di Tambahkan!`;
                     document.body.appendChild(toast);
                     setTimeout(() => toast.remove(), 2500);
                 } else {

@@ -408,8 +408,8 @@
                             <div class="mt-2">
                                 <template x-if="detailData.items.length > 0 && detailData.items[0].gambar_ktp">
                                     <div class="space-y-2">
-                                        <a :href="detailData.items[0].gambar_ktp" target="_blank" class="group relative block rounded-xl overflow-hidden border border-gray-200 bg-gray-50 hover:border-brand-500 transition-all">
-                                            <img :src="detailData.items[0].gambar_ktp" alt="Foto KTP" class="w-full h-48 object-cover group-hover:scale-[1.02] transition duration-300">
+                                        <a :href="detailData.items[0].gambar_ktp" target="_blank" class="group relative block aspect-video w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-50 hover:border-brand-500 transition-all">
+                                            <img :src="detailData.items[0].gambar_ktp" alt="Foto KTP" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
                                             <div class="absolute inset-0 bg-gray-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1">
                                                 <i class='bx bx-zoom-in text-lg'></i> Klik untuk Memperbesar
                                             </div>

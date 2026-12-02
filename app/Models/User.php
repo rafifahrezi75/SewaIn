@@ -27,6 +27,7 @@ class User extends Authenticatable
         'alamat',
         'password',
         'role',
+        'is_demo',
     ];
 
     /**
@@ -45,6 +46,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'password' => 'hashed',
+        'is_demo' => 'boolean',
     ];
 
     /**

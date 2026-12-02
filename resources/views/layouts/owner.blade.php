@@ -135,5 +135,6 @@
     
     @yield('scripts')
 
+@include('components.demo-bar')
 </body>
 </html>

@@ -184,5 +184,6 @@
         });
     </script>
     @endif
+@include('components.demo-bar')
 </body>
 </html>

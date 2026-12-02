@@ -175,7 +175,7 @@
 
                         <div id="mapSection" class="space-y-3 pt-2">
                              <div class="flex items-center justify-between">
-                                 <p class="text-[9px] font-black text-slate-400 uppercase italic">Pilih Titik Lokasi Anda 📍</p>
+                                 <p class="text-[9px] font-black text-slate-400 uppercase italic flex items-center gap-1">Pilih Titik Lokasi Anda <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary"></i></p>
                                  <button type="button" onclick="getCurrentLocation()" class="text-[9px] font-black text-primary uppercase italic hover:underline">Gunakan Lokasi Saat Ini</button>
                              </div>
                             <div id="map" class="w-full h-52 bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden shadow-inner z-0"></div>

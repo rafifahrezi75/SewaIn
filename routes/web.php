@@ -15,6 +15,7 @@ use App\Http\Controllers\PengembalianController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SpesifikasiController;
 use App\Http\Controllers\FotoDetailController;
+use App\Http\Controllers\DemoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,13 @@ Route::get('/', [CustomerController::class, 'home'])->name('home');
 Route::get('/katalog', [CustomerController::class, 'katalog'])->name('katalog.index');
 Route::get('/alat/{id}', [CustomerController::class, 'detail'])->name('alat.detail');
 Route::get('/keranjang/count', [CustomerController::class, 'getCartCount'])->name('keranjang.count');
+
+Route::prefix('demo')->name('demo.')->group(function () {
+    Route::match(['get', 'post'], '/enter', [DemoController::class, 'enter'])->name('enter');
+    Route::post('/switch-role', [DemoController::class, 'switchRole'])->name('switch-role');
+    Route::post('/reset', [DemoController::class, 'reset'])->name('reset');
+    Route::post('/exit', [DemoController::class, 'exit'])->name('exit');
+});
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login']);

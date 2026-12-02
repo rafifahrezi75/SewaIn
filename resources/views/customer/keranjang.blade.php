@@ -122,8 +122,9 @@
                         </button>
                     @endif
                     <div class="mt-6 p-4 bg-blue-50 rounded-2xl border border-blue-100">
-                        <p class="text-[10px] text-blue-700 font-bold italic leading-relaxed">
-                            💡 Kamu akan mengisi detail alamat dan metode pengiriman di halaman selanjutnya.
+                        <p class="text-[10px] text-blue-700 font-bold italic leading-relaxed flex items-start gap-1.5">
+                            <i data-lucide="lightbulb" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                            <span>Kamu akan mengisi detail alamat dan metode pengiriman di halaman selanjutnya.</span>
                         </p>
                     </div>
                 </div>

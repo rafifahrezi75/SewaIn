@@ -95,7 +95,7 @@
         </div>
     </nav>
 
-    <div class="flex flex-1 overflow-hidden mt-4">
+    <div class="flex flex-1 overflow-hidden">
         <aside class="w-72 bg-white border-r-4 border-black p-6 hidden lg:flex flex-col">
             <h3 class="text-[18px] font-black text-slate-400 uppercase tracking-widest mb-6 italic text-left">Kategori Alat</h3>
             <nav class="space-y-3 flex-1" id="categoryNav">
@@ -352,7 +352,7 @@
                     closeQtyModal();
                     const toast = document.createElement('div');
                     toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[200] bg-yellow-300 cartoon-border cartoon-shadow px-6 py-3 font-black uppercase italic text-xs animate-bounce";
-                    toast.innerText = `🚀 ${qty} ${currentSelectedAlat.nama} Berhasil Masuk Keranjang!`;
+                    toast.innerText = `${qty} ${currentSelectedAlat.nama} Berhasil Masuk Keranjang!`;
                     document.body.appendChild(toast);
                     setTimeout(() => toast.remove(), 2500);
                 } else {
