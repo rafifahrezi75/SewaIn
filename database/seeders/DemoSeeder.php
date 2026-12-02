@@ -29,7 +29,7 @@ class DemoSeeder extends Seeder
         $hasDemoUsers = User::where('is_demo', true)->count() >= 3;
         $hasAlat = Alat::count() >= 50;
         $lastReset = Cache::get('demo_last_reset_at');
-        $expired = ! $lastReset || Carbon::parse($lastReset)->addHour()->isPast();
+        $expired = ! $lastReset || Carbon::parse($lastReset)->addHour()->lte(now());
 
         if (! $hasDemoUsers || ! $hasAlat || $expired) {
             self::resetDemoData();
