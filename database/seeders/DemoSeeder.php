@@ -114,67 +114,67 @@ class DemoSeeder extends Seeder
         }
 
         $alatData = [
-            // Bakery & Kue (10 items: 5 mixer + 5 oven)
-            ['Bakery & Kue', 'Planetary Mixer 20 Liter Sinmag', 185000, 4, 'alat/prod_mixer_1.jpg', 'Mixer planetary kapasitas 20L dengan 3 pengaduk (whisk, beater, hook) untuk adonan roti, kue, dan krim.', '20 Liter', '1100 Watt', '3 Speed'],
-            ['Bakery & Kue', 'Spiral Dough Mixer 30 Kg Fomac', 240000, 3, 'alat/prod_mixer_2.jpg', 'Mixer spiral heavy duty khusus adonan kalis roti manis, pizza, dan donat skala produksi.', '30 Kg', '1500 Watt', '2 Speed'],
-            ['Bakery & Kue', 'Planetary Mixer 10 Liter Getra', 135000, 5, 'alat/prod_mixer_3.jpg', 'Mixer meja 10L stainless steel food grade, cocok untuk UMKM bakery dan pastry.', '10 Liter', '600 Watt', '3 Speed'],
-            ['Bakery & Kue', 'Horizontal Dough Mixer 15 Kg', 165000, 3, 'alat/prod_mixer_4.jpg', 'Mesin pengaduk adonan horizontal untuk mie, kulit pastel, dan kerupuk.', '15 Kg', '1100 Watt', 'Stainless'],
-            ['Bakery & Kue', 'Heavy Duty Spiral Mixer 50 Liter', 310000, 2, 'alat/prod_mixer_5.jpg', 'Mesin pengaduk adonan kapasitas industri 50L dengan timer otomatis dan pelindung mangkuk.', '50 Liter', '2200 Watt', 'Auto Timer'],
-            ['Bakery & Kue', 'Oven Deck Gas 2 Dek 4 Loyang', 290000, 3, 'alat/prod_oven_1.jpg', 'Oven deck gas dengan pengatur suhu digital atas-bawah independen untuk hasil panggangan merata.', '4 Loyang', 'Gas LPG', '300°C Max'],
-            ['Bakery & Kue', 'Convection Oven 5 Tray Listrik', 260000, 4, 'alat/prod_oven_2.jpg', 'Oven konveksi dengan sirkulasi udara panas merata, ideal untuk cookies, croissant, dan puff pastry.', '5 Tray', '4500 Watt', 'Sirkulasi Kipas'],
-            ['Bakery & Kue', 'Oven Deck Gas 1 Dek 2 Loyang', 195000, 5, 'alat/prod_oven_3.jpg', 'Oven deck compact kapasitas 2 loyang standar 40x60cm untuk produksi harian.', '2 Loyang', 'Gas LPG', 'Digital Control'],
-            ['Bakery & Kue', 'Rotary Rack Oven 16 Tray', 450000, 2, 'alat/prod_oven_4.jpg', 'Oven rak putar kapasitas besar 16 loyang untuk produksi roti massal dan katering.', '16 Tray', 'Gas / Diesel', 'Rotary Rack'],
-            ['Bakery & Kue', 'Combi Steamer Oven Komersial', 380000, 2, 'alat/prod_oven_5.jpg', 'Oven multifungsi kombinasi uap dan panggang untuk bakery dan dapur restoran.', '6 Tray', '6000 Watt', 'Steam + Bake'],
+            // Bakery & Kue (10)
+            ['Bakery & Kue', 'Planetary Dough Mixer 20L', 185000, 4, 'alat/alat_1.jpg', 'Mixer planetary 20L untuk adonan roti, kue, dan krim skala UMKM.', '20 Liter', '1100 Watt', '3 Speed'],
+            ['Bakery & Kue', 'Spiral Dough Mixer 30Kg', 240000, 3, 'alat/alat_2.jpg', 'Mixer spiral heavy duty khusus adonan kalis roti manis dan pizza.', '30 Kg', '1500 Watt', '2 Speed'],
+            ['Bakery & Kue', 'Oven Deck Gas 2 Dek', 290000, 3, 'alat/alat_3.jpg', 'Oven deck gas pengatur suhu atas-bawah independen untuk hasil panggangan merata.', '4 Loyang', 'Gas LPG', '300°C Max'],
+            ['Bakery & Kue', 'Convection Oven 5 Tray', 260000, 4, 'alat/alat_4.jpg', 'Oven konveksi sirkulasi udara panas merata untuk cookies dan pastry.', '5 Tray', '4500 Watt', 'Sirkulasi Kipas'],
+            ['Bakery & Kue', 'Mesin Pembuat Mie Komersial', 145000, 4, 'alat/alat_5.jpg', 'Mesin giling dan cetak mie otomatis bahan stainless steel food grade.', '25 Kg/jam', '750 Watt', 'Stainless'],
+            ['Bakery & Kue', 'Mesin Penggiling Tepung', 160000, 3, 'alat/alat_6.jpg', 'Mesin penepung biji-bijian, beras, kopi, dan rempah kering.', '30 Kg/jam', '1500 Watt', 'Fine Mesh'],
+            ['Bakery & Kue', 'Mesin Waffle Baker Komersial', 95000, 5, 'alat/alat_7.jpg', 'Pemanggang waffle komersial anti lengket dengan pengatur suhu presisi.', '2 Cetakan', '1200 Watt', 'Non-Stick'],
+            ['Bakery & Kue', 'Mesin Es Krim Soft Serve', 340000, 2, 'alat/alat_8.jpg', 'Mesin pembuat es krim soft serve 3 tuas untuk kafe dan event.', '20 L/jam', '1800 Watt', '3 Tuas'],
+            ['Bakery & Kue', 'Bread Slicer Pemotong Roti', 155000, 4, 'alat/alat_9.jpg', 'Mesin pemotong roti tawar otomatis ketebalan seragam 12mm.', '31 Pisau', '370 Watt', '12mm Slice'],
+            ['Bakery & Kue', 'Mesin Pembuat Roti Otomatis', 175000, 3, 'alat/alat_10.jpg', 'Mesin pembuat roti otomatis dari pengadukan hingga pemanggangan.', '2 Kg', '850 Watt', 'Auto Bake'],
 
-            // Kopi & Minuman (5 items: 5 espresso)
-            ['Kopi & Minuman', 'Mesin Espresso 2 Group Nuova Simonelli', 420000, 3, 'alat/prod_espresso_1.jpg', 'Mesin kopi espresso 2 group boiler besar untuk event bazar, pameran, dan coffee shop pop-up.', '2 Group', '3200 Watt', '11 Liter'],
-            ['Kopi & Minuman', 'Mesin Espresso 1 Group La Marzocco', 350000, 4, 'alat/prod_espresso_2.jpg', 'Mesin espresso single group dengan dual boiler PID control untuk ekstraksi konsisten.', '1 Group', '2200 Watt', 'Dual Boiler'],
-            ['Kopi & Minuman', 'Semi-Auto Espresso Machine Commercial', 250000, 4, 'alat/prod_espresso_3.jpg', 'Mesin espresso komersial lengkap dengan steam wand kuat untuk latte art.', '1 Group', '1850 Watt', '15 Bar'],
-            ['Kopi & Minuman', 'Mesin Kopi Espresso 2 Group Astoria', 390000, 2, 'alat/prod_espresso_4.jpg', 'Mesin espresso Italian-made dengan volumetric dosing otomatis untuk baristas.', '2 Group', '3400 Watt', 'Volumetric'],
-            ['Kopi & Minuman', 'Super Automatic Coffee Machine', 280000, 3, 'alat/prod_espresso_5.jpg', 'Mesin kopi otomatis one-touch dengan grinder built-in untuk seminar dan kantor.', 'Auto Grinder', '1450 Watt', 'Touchscreen'],
+            // Dapur Komersial (10)
+            ['Dapur Komersial', 'Kompor Gas 4 Tungku Restoran', 175000, 5, 'alat/alat_11.jpg', 'Kompor restoran 4 tungku heavy duty bahan stainless steel.', '4 Tungku', 'Gas LPG', 'Stainless 304'],
+            ['Dapur Komersial', 'Deep Fryer Gas Komersial', 140000, 5, 'alat/alat_12.jpg', 'Penggorengan celup komersial dengan termostat suhu otomatis.', '2 Tank 12L', 'Gas LPG', 'Termostat'],
+            ['Dapur Komersial', 'Mesin Penggiling Daging', 155000, 4, 'alat/alat_13.jpg', 'Mesin giling daging bakso dan sosis kapasitas produksi harian.', '120 Kg/jam', '1100 Watt', 'Stainless'],
+            ['Dapur Komersial', 'Mesin Pemotong Daging Slicer', 165000, 3, 'alat/alat_14.jpg', 'Mesin pengiris daging tipis untuk shabu-shabu dan BBQ.', 'Pisau 250mm', '250 Watt', '0-12mm'],
+            ['Dapur Komersial', 'Food Processor Heavy Duty', 125000, 5, 'alat/alat_15.jpg', 'Mesin pencincang bumbu, sayur, dan adonan bakso cepat.', '5 Liter', '900 Watt', 'Pulse Mode'],
+            ['Dapur Komersial', 'Food Dehydrator Pengering', 130000, 4, 'alat/alat_16.jpg', 'Mesin pengering buah, keripik, dan herbal dengan suhu terkontrol.', '16 Rak', '1000 Watt', 'Timer 24h'],
+            ['Dapur Komersial', 'Chest Freezer Box 500L', 190000, 4, 'alat/alat_17.jpg', 'Freezer box kapasitas besar untuk penyimpanan bahan baku beku.', '500 Liter', '230 Watt', '-22°C'],
+            ['Dapur Komersial', 'Mesin Pencuci Piring Industri', 310000, 2, 'alat/alat_18.jpg', 'Dishwasher komersial siklus cepat 2 menit dengan sanitasi air panas.', '60 Rak/jam', '3500 Watt', '85°C Rinse'],
+            ['Dapur Komersial', 'Pressure Cooker Industri', 145000, 4, 'alat/alat_19.jpg', 'Panci presto kapasitas besar untuk bandeng duri lunak dan rendang.', '40 Liter', 'Gas / Kompor', 'Safety Valve'],
+            ['Dapur Komersial', 'Rice Cooker Kapasitas Besar', 110000, 6, 'alat/alat_20.jpg', 'Penanak nasi komersial kapasitas besar untuk katering dan acara.', '14 Liter', 'Gas LPG', 'Auto Warm'],
 
-            // Konveksi & Tekstil (5 items: 5 sewing)
-            ['Konveksi & Tekstil', 'Mesin Jahit High Speed Juki DDL-8700', 95000, 8, 'alat/prod_sewing_1.jpg', 'Mesin jahit jarum 1 high speed dengan motor servo hemat listrik untuk produksi garmen.', '5500 spm', 'Servo 550W', 'Jarum 1'],
-            ['Konveksi & Tekstil', 'Mesin Obras Benang 4 Jack E4', 110000, 6, 'alat/prod_sewing_2.jpg', 'Mesin obras 4 benang direct drive dengan lampu LED dan kecepatan tinggi.', '4 Benang', 'Servo 550W', '6000 spm'],
-            ['Konveksi & Tekstil', 'Mesin Overdeck / Kamput Industri', 125000, 4, 'alat/prod_sewing_3.jpg', 'Mesin jahit overdeck 3 jarum untuk kelim kaos, celana, dan pakaian olahraga.', '3 Jarum', 'Servo 550W', 'Flatbed'],
-            ['Konveksi & Tekstil', 'Mesin Jahit Walking Foot Heavy Duty', 145000, 3, 'alat/prod_sewing_4.jpg', 'Mesin jahit bahan tebal seperti kulit sintetis, kanvas, tas, dan terpal.', 'Heavy Duty', '750 Watt', 'Walking Foot'],
-            ['Konveksi & Tekstil', 'Mesin Bordir Komputer 1 Kepala', 340000, 2, 'alat/prod_sewing_5.jpg', 'Mesin bordir komputer 12 jarum warna dengan area bordir luas untuk seragam dan topi.', '12 Jarum', '400 Watt', 'USB Pattern'],
+            // Kopi & Minuman (8)
+            ['Kopi & Minuman', 'Mesin Espresso 2 Group', 420000, 3, 'alat/alat_21.jpg', 'Mesin kopi espresso 2 group boiler besar untuk event dan bazar.', '2 Group', '3200 Watt', '11 Liter'],
+            ['Kopi & Minuman', 'Coffee Grinder Komersial', 115000, 6, 'alat/alat_22.jpg', 'Penggiling biji kopi flat burr 64mm dengan dosing timer digital.', 'Burr 64mm', '350 Watt', 'Stepless'],
+            ['Kopi & Minuman', 'Mesin Roasting Kopi 3Kg', 380000, 2, 'alat/alat_23.jpg', 'Mesin sangrai biji kopi drum kapasitas 3 kg per batch.', '3 Kg/batch', 'Gas + 400W', 'Data Logger'],
+            ['Kopi & Minuman', 'Mesin Pembuat Es Batu', 245000, 3, 'alat/alat_24.jpg', 'Ice maker otomatis produksi es batu kristal untuk kafe dan event.', '80 Kg/hari', '480 Watt', 'Crystal Ice'],
+            ['Kopi & Minuman', 'Blender Heavy Duty', 85000, 7, 'alat/alat_25.jpg', 'Blender komersial kecepatan tinggi penghancur es batu.', '2 Liter', '1500 Watt', '28000 RPM'],
+            ['Kopi & Minuman', 'Mesin Juicer Ekstraktor Buah', 110000, 5, 'alat/alat_26.jpg', 'Mesin pemeras sari buah otomatis tanpa ampas.', 'Corong 75mm', '700 Watt', 'Stainless'],
+            ['Kopi & Minuman', 'Mesin Popcorn Komersial', 95000, 4, 'alat/alat_27.jpg', 'Mesin pembuat popcorn dengan etalase pemanas untuk bazar dan event.', '8 Oz Kettle', '1350 Watt', 'Warmer Base'],
+            ['Kopi & Minuman', 'Mesin Pembuat Kopi Filter', 120000, 5, 'alat/alat_28.jpg', 'Coffee brewer kapasitas besar untuk penyajian kopi seminar.', '2.2 Liter', '2000 Watt', '2 Decanter'],
 
-            // Dapur Komersial (5 items: 5 stove)
-            ['Dapur Komersial', 'Kompor Gas 4 Tungku Commercial Range', 175000, 5, 'alat/prod_stove_1.jpg', 'Kompor restoran 4 tungku heavy duty bahan stainless steel dengan pemantik otomatis.', '4 Tungku', 'Gas LPG', 'Stainless 304'],
-            ['Dapur Komersial', 'Kwali Range 2 Burner High Pressure', 210000, 4, 'alat/prod_stove_2.jpg', 'Kompor wok tekanan tinggi 2 tungku dengan kran air pendingin untuk masakan cepat.', '2 Burner', 'High Pressure', 'Cast Iron'],
-            ['Dapur Komersial', 'Gas Flat Griddle 60cm Komersial', 140000, 5, 'alat/prod_stove_3.jpg', 'Pemanggang plat datar tebal untuk burger, steak, teppanyaki, dan martabak.', '60 x 50 cm', 'Gas LPG', 'Plat 10mm'],
-            ['Dapur Komersial', 'Gas Open Burner 6 Tungku + Oven', 295000, 2, 'alat/prod_stove_4.jpg', 'Kompor 6 tungku komersial terintegrasi oven bawah untuk dapur hotel dan katering.', '6 Tungku', 'Gas LPG', 'Built-in Oven'],
-            ['Dapur Komersial', 'Stock Pot Stove Low Pressure', 115000, 6, 'alat/prod_stove_5.jpg', 'Kompor pendek khusus panci besar 50-100L untuk merebus kaldu, soto, dan bakso.', '1 Tungku', 'Low Pressure', 'Beban 120 Kg'],
+            // Kemasan & Packaging (7)
+            ['Kemasan & Packaging', 'Mesin Vacuum Sealer', 150000, 5, 'alat/alat_29.jpg', 'Mesin vakum kemasan makanan agar tahan lama dan kedap udara.', 'Bar 40cm', '900 Watt', 'Auto Vac'],
+            ['Kemasan & Packaging', 'Mesin Press Segel Plastik', 85000, 7, 'alat/alat_30.jpg', 'Impulse heat sealer untuk menyegel kemasan plastik PP, PE, dan foil.', '30 cm', '400 Watt', 'Timer Dial'],
+            ['Kemasan & Packaging', 'Mesin Pengemas Botol Otomatis', 240000, 3, 'alat/alat_31.jpg', 'Mesin pengisi cairan botol otomatis dengan akurasi takaran tinggi.', '100-1000ml', '600 Watt', 'Auto Fill'],
+            ['Kemasan & Packaging', 'Mesin Strapping Karton', 165000, 4, 'alat/alat_32.jpg', 'Mesin pengikat tali strapping dus karton pengiriman.', 'Tali 9-15mm', '350 Watt', 'Semi Auto'],
+            ['Kemasan & Packaging', 'Timbangan Digital Duduk 150Kg', 65000, 6, 'alat/alat_33.jpg', 'Timbangan lantai digital presisi untuk bahan baku dan paket logistik.', '150 Kg', 'Baterai Cas', 'LED Display'],
+            ['Kemasan & Packaging', 'Mesin Pemotong Kertas Guillotine', 140000, 4, 'alat/alat_34.jpg', 'Mesin potong kertas tebal hingga 400 lembar sekali tekan.', 'Ukuran A3', 'Manual/Lever', 'Safety Lock'],
+            ['Kemasan & Packaging', 'Mesin Laminating Roll', 115000, 5, 'alat/alat_35.jpg', 'Mesin laminasi panas dan dingin untuk kemasan label dan cetakan.', 'Lebar 35cm', '600 Watt', 'Hot & Cold'],
 
-            // Kemasan & Packaging (5 items: 5 packaging)
-            ['Kemasan & Packaging', 'Vacuum Sealer Chamber DZ-400', 160000, 5, 'alat/prod_packaging_1.jpg', 'Mesin vakum kemasan makanan basah maupun kering dengan ruang chamber luas.', 'Chamber 40cm', '900 Watt', 'Double Seal'],
-            ['Kemasan & Packaging', 'Continuous Band Sealer + Coding', 110000, 6, 'alat/prod_packaging_2.jpg', 'Mesin segel plastik berjalan otomatis dilengkapi cetak tanggal kadaluarsa.', '12 m/menit', '550 Watt', 'Ink Coding'],
-            ['Kemasan & Packaging', 'Double Chamber Vacuum Machine', 285000, 2, 'alat/prod_packaging_3.jpg', 'Mesin vakum 2 ruang kerja bergantian untuk mempercepat produksi frozen food.', '2 Chamber', '1800 Watt', 'Stainless'],
-            ['Kemasan & Packaging', 'Mesin Cup Sealer Otomatis Digital', 95000, 7, 'alat/prod_packaging_4.jpg', 'Mesin press tutup gelas plastik otomatis dengan sensor plastik dan counter.', '400 cup/jam', '360 Watt', 'Auto Sensor'],
-            ['Kemasan & Packaging', 'Shrink Tunnel Packaging Machine', 220000, 3, 'alat/prod_packaging_5.jpg', 'Mesin pemanas plastik segel botol dan dus produk agar rapi dan kedap udara.', 'Conveyor', '4500 Watt', 'Tunnel 40x20'],
+            // Konveksi & Tekstil (6)
+            ['Konveksi & Tekstil', 'Mesin Jahit High Speed Industri', 95000, 8, 'alat/alat_36.jpg', 'Mesin jahit jarum 1 high speed motor servo hemat listrik.', '5500 spm', 'Servo 550W', 'Jarum 1'],
+            ['Konveksi & Tekstil', 'Mesin Obras Benang 4', 110000, 6, 'alat/alat_37.jpg', 'Mesin obras 4 benang direct drive untuk produksi kaos dan kemeja.', '4 Benang', 'Servo 550W', '6000 spm'],
+            ['Konveksi & Tekstil', 'Mesin Bordir Komputer', 340000, 2, 'alat/alat_38.jpg', 'Mesin bordir komputer multi-warna untuk seragam, logo, dan topi.', '12 Jarum', '400 Watt', 'USB Pattern'],
+            ['Konveksi & Tekstil', 'Mesin Heat Press Sablon', 120000, 5, 'alat/alat_39.jpg', 'Mesin press sablon kaos DTF/polyflex ukuran 38x38cm.', '38 x 38 cm', '1400 Watt', 'Digital Timer'],
+            ['Konveksi & Tekstil', 'Setrika Uap Boiler Konveksi', 105000, 5, 'alat/alat_40.jpg', 'Setrika uap tabung boiler 15L untuk finishing pakaian konveksi.', '15 Liter', 'Gas LPG', '2 Kepala'],
+            ['Konveksi & Tekstil', 'Alat Tenun & Pemintal Benang', 180000, 3, 'alat/alat_41.jpg', 'Alat tenun workshop untuk produksi kain kerajinan dan sampel tekstil.', 'Lebar 100cm', 'Manual', '4 Shaft'],
 
-            // Bengkel & Workshop (20 items: 5 welding + 5 compressor + 5 generator + 3 lathe + 2 cnc)
-            ['Bengkel & Workshop', 'Mesin Las Inverter MMA 200A', 95000, 6, 'alat/prod_welding_1.jpg', 'Mesin las listrik inverter 200 Ampere portabel untuk pengelasan besi dan baja ringan.', '200 Ampere', '1300 Watt', 'IGBT Inverter'],
-            ['Bengkel & Workshop', 'Mesin Las MIG/MAG CO2 250A', 185000, 4, 'alat/prod_welding_2.jpg', 'Mesin las kawat MIG tanpa/dengan gas CO2 untuk fabrikasi pagar, kanopi, dan rangka.', '250 Ampere', '3 Phase / 220V', 'Wire Feeder'],
-            ['Bengkel & Workshop', 'Mesin Las TIG Argon Stainless 200A', 175000, 3, 'alat/prod_welding_3.jpg', 'Mesin las TIG khusus pengelasan presisi stainless steel dan aluminium tipis.', '200 Ampere', 'Pulse TIG', 'Gas Argon'],
-            ['Bengkel & Workshop', 'Mesin Las Listrik 400A Heavy Duty', 260000, 2, 'alat/prod_welding_4.jpg', 'Mesin las konstruksi kapasitas besar untuk kawat las 4.0mm - 5.0mm nonstop.', '400 Ampere', '380V 3-Phase', 'Duty 80%'],
-            ['Bengkel & Workshop', 'Spot Welding Machine / Las Titik', 155000, 3, 'alat/prod_welding_5.jpg', 'Mesin las titik untuk penyambungan plat tipis, rak besi, dan baterai pack.', 'Spot Weld', '2200 Watt', 'Timer Digital'],
-            ['Bengkel & Workshop', 'Kompresor Angin Piston 2 HP 100L', 120000, 5, 'alat/prod_compressor_1.jpg', 'Kompresor udara tabung 100 liter untuk pengecatan duco, airbrush, dan bengkel.', '100 Liter', '2 HP / 1500W', '8 Bar'],
-            ['Bengkel & Workshop', 'Kompresor Silent Oil-Less 50L', 110000, 6, 'alat/prod_compressor_2.jpg', 'Kompresor bebas oli suara senyap, cocok untuk klinik, studio, dan pengecatan indoor.', '50 Liter', 'Oil-Less', '62 dB'],
-            ['Bengkel & Workshop', 'Kompresor Angin 3 HP 150L Belt Drive', 165000, 3, 'alat/prod_compressor_3.jpg', 'Kompresor tenaga besar untuk penggerak impact wrench dan spray gun industri.', '150 Liter', '3 HP / 2200W', '10 Bar'],
-            ['Bengkel & Workshop', 'Screw Air Compressor 10 HP', 420000, 2, 'alat/prod_compressor_4.jpg', 'Kompresor screw kontinyu 24 jam untuk kebutuhan angin pabrik dan workshop besar.', '10 HP', '7500 Watt', 'Continuous'],
-            ['Bengkel & Workshop', 'Kompresor Portable Direct 24L', 75000, 8, 'alat/prod_compressor_5.jpg', 'Kompresor angin ringkas beroda untuk pengerjaan lapangan dan furniture.', '24 Liter', '1 HP / 750W', '8 Bar'],
-            ['Bengkel & Workshop', 'Genset Silent Bensin 5000 Watt', 275000, 4, 'alat/prod_generator_1.jpg', 'Generator listrik peredam suara 5000W dengan starter elektrik untuk event dan backup usaha.', '5000 Watt', 'Bensin 4-Tak', 'Electric Start'],
-            ['Bengkel & Workshop', 'Genset Inverter Portable 2200W', 180000, 5, 'alat/prod_generator_2.jpg', 'Genset inverter gelombang sinus murni aman untuk peralatan elektronik sensitif.', '2200 Watt', 'Pure Sine', 'Low Noise'],
-            ['Bengkel & Workshop', 'Genset Solar Diesel 10 kVA Silent', 520000, 2, 'alat/prod_generator_3.jpg', 'Genset diesel kapasitas besar 10.000VA untuk proyek konstruksi dan panggung acara.', '10 kVA', 'Solar Diesel', '1/3 Phase'],
-            ['Bengkel & Workshop', 'Genset Open Frame 7000 Watt', 250000, 3, 'alat/prod_generator_4.jpg', 'Generator rangka terbuka tangguh untuk alat proyek seperti gerinda, bor, dan las.', '7000 Watt', 'Bensin 25L', 'AVR Stabilizer'],
-            ['Bengkel & Workshop', 'Genset Portable 3500W + Roda', 195000, 4, 'alat/prod_generator_5.jpg', 'Genset praktis dengan handle dorong dan roda untuk bazar UMKM dan food truck.', '3500 Watt', 'Bensin 15L', '220V AC'],
-            ['Bengkel & Workshop', 'Mesin CNC Router Kayu 1325', 480000, 2, 'alat/prod_lathe_1.jpg', 'Mesin CNC router meja 130x250cm untuk ukir kayu, MDF, PVC, dan akrilik.', '130x250 cm', 'Spindle 3kW', 'Mach3 / DSP'],
-            ['Bengkel & Workshop', 'Mesin Bubut Kayu & Logam Mini', 190000, 3, 'alat/prod_lathe_2.jpg', 'Mesin bubut presisi benchtop dengan pengatur kecepatan variabel.', '750 mm', '1100 Watt', 'Variable Speed'],
-            ['Bengkel & Workshop', 'Mesin CNC Milling 3-Axis Presisi', 510000, 2, 'alat/prod_lathe_3.jpg', 'Mesin milling CNC 3-axis untuk pembuatan part aluminium, kuningan, dan cetakan.', '3 Axis', '2200 Watt', '0.02mm Acc'],
-            ['Bengkel & Workshop', 'Mesin CNC Plasma Cutting Plat Besi', 450000, 2, 'alat/prod_cnc_1.jpg', 'Mesin potong plat besi otomatis berbasis CNC untuk ornamen pagar dan komponen mesin.', '150x300 cm', 'Plasma 100A', 'Auto Torch'],
-            ['Bengkel & Workshop', 'Mesin CNC Engraving & Laser CO2', 320000, 3, 'alat/prod_cnc_2.jpg', 'Mesin grafir dan potong akrilik, kulit, serta kayu tipis untuk merchandise dan packaging.', '90x60 cm', 'Laser 100W', 'Ruida Control'],
+            // Bengkel & Workshop (9)
+            ['Bengkel & Workshop', 'Mesin Las Listrik Inverter', 110000, 6, 'alat/alat_42.jpg', 'Mesin las inverter 200A portabel untuk pengelasan besi dan baja.', '200 Ampere', '1300 Watt', 'IGBT'],
+            ['Bengkel & Workshop', 'Kompresor Angin Piston 2HP', 120000, 5, 'alat/alat_43.jpg', 'Kompresor udara tabung 100L untuk pengecatan dan bengkel.', '100 Liter', '1500 Watt', '8 Bar'],
+            ['Bengkel & Workshop', 'Genset Portable 3500W', 195000, 4, 'alat/alat_44.jpg', 'Generator listrik portabel untuk backup daya event dan proyek.', '3500 Watt', 'Bensin 4-Tak', 'AVR'],
+            ['Bengkel & Workshop', 'Mesin Bor Duduk (Drill Press)', 135000, 4, 'alat/alat_45.jpg', 'Mesin bor duduk presisi 16mm untuk pengeboran plat besi dan kayu.', 'Chuck 16mm', '550 Watt', '5 Speed'],
+            ['Bengkel & Workshop', 'Mesin Bubut Logam (Lathe)', 360000, 2, 'alat/alat_46.jpg', 'Mesin bubut logam presisi untuk pembuatan baut, as, dan bushing.', '750 mm', '1100 Watt', 'Variable RPM'],
+            ['Bengkel & Workshop', 'Mesin Milling Vertikal', 420000, 2, 'alat/alat_47.jpg', 'Mesin milling vertikal 3-axis untuk pembuatan part logam dan cetakan.', '3 Axis', '2200 Watt', 'Presisi'],
+            ['Bengkel & Workshop', 'Mesin Laser Cutting CO2', 390000, 2, 'alat/alat_48.jpg', 'Mesin potong dan grafir akrilik, kayu, dan kulit berbasis laser.', '90 x 60 cm', 'Laser 100W', 'Ruida DSP'],
+            ['Bengkel & Workshop', 'Mesin Printer 3D Industri', 210000, 4, 'alat/alat_49.jpg', 'Printer 3D FDM area cetak besar untuk prototipe dan sparepart.', '30x30x40 cm', '350 Watt', 'Auto Level'],
+            ['Bengkel & Workshop', 'Mesin Molen Pengaduk Semen', 260000, 3, 'alat/alat_50.jpg', 'Mesin pengaduk beton/semen kapasitas 350L untuk proyek konstruksi.', '350 Liter', 'Diesel/Listrik', 'Roda Baja'],
         ];
 
         $alats = [];
