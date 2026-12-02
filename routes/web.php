@@ -34,6 +34,16 @@ Route::get('/katalog', [CustomerController::class, 'katalog'])->name('katalog.in
 Route::get('/alat/{id}', [CustomerController::class, 'detail'])->name('alat.detail');
 Route::get('/keranjang/count', [CustomerController::class, 'getCartCount'])->name('keranjang.count');
 
+Route::get('/storage/{path}', function (string $path) {
+    $safePath = str_replace('..', '', $path);
+    $file = public_path('storage/' . $safePath);
+    if (! is_file($file)) {
+        $file = storage_path('app/public/' . $safePath);
+    }
+    abort_unless(is_file($file), 404);
+    return response()->file($file);
+})->where('path', '.*');
+
 Route::prefix('demo')->name('demo.')->group(function () {
     Route::match(['get', 'post'], '/enter', [DemoController::class, 'enter'])->name('enter');
     Route::post('/switch-role', [DemoController::class, 'switchRole'])->name('switch-role');
