@@ -13,6 +13,7 @@ use App\Models\Spesifikasi;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -27,8 +28,10 @@ class DemoSeeder extends Seeder
     {
         $hasDemoUsers = User::where('is_demo', true)->count() >= 3;
         $hasAlat = Alat::count() >= 50;
+        $lastReset = Cache::get('demo_last_reset_at');
+        $expired = ! $lastReset || Carbon::parse($lastReset)->addHour()->isPast();
 
-        if (! $hasDemoUsers || ! $hasAlat) {
+        if (! $hasDemoUsers || ! $hasAlat || $expired) {
             self::resetDemoData();
         }
     }
@@ -46,6 +49,7 @@ class DemoSeeder extends Seeder
         Kategori::truncate();
         User::where('is_demo', true)->delete();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Cache::put('demo_last_reset_at', now(), now()->addHours(2));
 
         $password = Hash::make('password');
 
