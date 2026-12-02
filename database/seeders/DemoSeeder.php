@@ -26,7 +26,7 @@ class DemoSeeder extends Seeder
     public static function ensureSeededWithAutoReset(): void
     {
         $hasDemoUsers = User::where('is_demo', true)->count() >= 3;
-        $hasAlat = Alat::count() >= 6;
+        $hasAlat = Alat::count() >= 50;
 
         if (! $hasDemoUsers || ! $hasAlat) {
             self::resetDemoData();
@@ -49,7 +49,7 @@ class DemoSeeder extends Seeder
 
         $password = Hash::make('password');
 
-        $admin = User::create([
+        User::create([
             'nama' => 'Admin Demo',
             'email' => 'admin@sewain.demo',
             'notelp' => '081234567801',
@@ -59,7 +59,7 @@ class DemoSeeder extends Seeder
             'is_demo' => true,
         ]);
 
-        $owner = User::create([
+        User::create([
             'nama' => 'Owner Demo',
             'email' => 'owner@sewain.demo',
             'notelp' => '081234567802',
@@ -100,12 +100,12 @@ class DemoSeeder extends Seeder
         ]);
 
         $kategoriList = [
-            ['kategori' => 'Kamera', 'icon' => 'bi-camera'],
-            ['kategori' => 'Lensa', 'icon' => 'bi-aperture'],
-            ['kategori' => 'Audio & Mic', 'icon' => 'bi-mic'],
-            ['kategori' => 'Lighting', 'icon' => 'bi-lightbulb'],
-            ['kategori' => 'Drone & Gimbal', 'icon' => 'bi-send'],
-            ['kategori' => 'Tripod & Rig', 'icon' => 'bi-easel'],
+            ['kategori' => 'Bakery & Kue', 'icon' => 'bi-cup-hot'],
+            ['kategori' => 'Dapur Komersial', 'icon' => 'bi-fire'],
+            ['kategori' => 'Kopi & Minuman', 'icon' => 'bi-cup-straw'],
+            ['kategori' => 'Kemasan & Packaging', 'icon' => 'bi-box-seam'],
+            ['kategori' => 'Konveksi & Tekstil', 'icon' => 'bi-scissors'],
+            ['kategori' => 'Bengkel & Workshop', 'icon' => 'bi-tools'],
         ];
 
         $kategoris = [];
@@ -113,349 +113,145 @@ class DemoSeeder extends Seeder
             $kategoris[$item['kategori']] = Kategori::create($item);
         }
 
-        $alatImages = [
-            'alat/Fe8tkKpqH5VBzxlnKF0LFSKLwcXyypl6kiDrZIae.jpg',
-            'alat/jbYSsHkkr6Mm6WV7y68yFfbPEGIwgeL0i8WcFYGS.png',
-            'alat/S8GfAMmQjyySpMP9KfRfmGRD2hUnR10VAZWD5JNb.jpg',
-            'alat/tUwlFuv38UI81aqVKwQoW9Egb56l1kroQ29Sj7rl.jpg',
-            'alat/vY1Fj8OzZVAVDJ6CeEyKfeIhiSEzOGiLVhr5KDy6.jpg',
-            'alat/zHsJGbScfC8APgPILN7IJUI9TGczXjX18V9YClKK.jpg',
-        ];
-
         $alatData = [
-            [
-                'kategori' => 'Kamera',
-                'nama_alat' => 'Sony A7 IV Mirrorless Body',
-                'harga_sewa' => 275000,
-                'stok' => 5,
-                'deskripsi' => 'Kamera full-frame 33MP dengan kemampuan video 4K 60fps 10-bit 4:2:2, cocok untuk produksi komersial dan wedding.',
-                'gambar' => $alatImages[0],
-                'spek' => [
-                    ['spek' => 'Resolusi Sensor 33MP Full-Frame', 'iconspek' => 'bi-camera', 'satuan' => '33 MP'],
-                    ['spek' => 'Rekaman Video 4K 60fps', 'iconspek' => 'bi-film', 'satuan' => '4K 60p'],
-                    ['spek' => 'Dual Card Slot CFexpress & SD', 'iconspek' => 'bi-sd-card', 'satuan' => '2 Slot'],
-                ],
-            ],
-            [
-                'kategori' => 'Kamera',
-                'nama_alat' => 'Canon EOS R6 Mark II',
-                'harga_sewa' => 260000,
-                'stok' => 4,
-                'deskripsi' => 'Kamera mirrorless cepat dengan Dual Pixel CMOS AF II dan burst shooting hingga 40fps.',
-                'gambar' => $alatImages[1],
-                'spek' => [
-                    ['spek' => 'Sensor 24.2MP Full-Frame', 'iconspek' => 'bi-camera', 'satuan' => '24.2 MP'],
-                    ['spek' => 'In-Body Image Stabilization', 'iconspek' => 'bi-shield-check', 'satuan' => '8 Stops'],
-                    ['spek' => 'Video 4K 60p Oversampled', 'iconspek' => 'bi-film', 'satuan' => '4K 60p'],
-                ],
-            ],
-            [
-                'kategori' => 'Lensa',
-                'nama_alat' => 'Sony FE 24-70mm f/2.8 GM II',
-                'harga_sewa' => 180000,
-                'stok' => 6,
-                'deskripsi' => 'Lensa zoom standar flagship G Master generasi kedua, tajam di seluruh frame dan ringan untuk handheld.',
-                'gambar' => $alatImages[2],
-                'spek' => [
-                    ['spek' => 'Aperture Konstan f/2.8', 'iconspek' => 'bi-aperture', 'satuan' => 'f/2.8'],
-                    ['spek' => 'Focal Length 24-70mm', 'iconspek' => 'bi-rulers', 'satuan' => '24-70mm'],
-                    ['spek' => 'Filter Thread 82mm', 'iconspek' => 'bi-circle', 'satuan' => '82 mm'],
-                ],
-            ],
-            [
-                'kategori' => 'Lensa',
-                'nama_alat' => 'Sigma 85mm f/1.4 DG DN Art',
-                'harga_sewa' => 140000,
-                'stok' => 3,
-                'deskripsi' => 'Lensa portrait dengan bokeh creamy dan ketajaman tinggi untuk pemotretan studio maupun outdoor.',
-                'gambar' => $alatImages[3],
-                'spek' => [
-                    ['spek' => 'Aperture Maksimal f/1.4', 'iconspek' => 'bi-aperture', 'satuan' => 'f/1.4'],
-                    ['spek' => 'Mount Sony E-Mount', 'iconspek' => 'bi-plug', 'satuan' => 'E-Mount'],
-                    ['spek' => 'Berat Ringan 630g', 'iconspek' => 'bi-box', 'satuan' => '630 gr'],
-                ],
-            ],
-            [
-                'kategori' => 'Audio & Mic',
-                'nama_alat' => 'Rode Wireless PRO Dual Mic',
-                'harga_sewa' => 110000,
-                'stok' => 7,
-                'deskripsi' => 'Sistem mikrofon wireless 2-channel dengan 32-bit float internal recording dan timecode.',
-                'gambar' => $alatImages[4],
-                'spek' => [
-                    ['spek' => 'Jarak Transmisi 260m', 'iconspek' => 'bi-broadcast', 'satuan' => '260 m'],
-                    ['spek' => 'Internal Recording 32-bit', 'iconspek' => 'bi-mic', 'satuan' => '32 GB'],
-                    ['spek' => 'Baterai Charging Case', 'iconspek' => 'bi-battery-full', 'satuan' => '21 Jam'],
-                ],
-            ],
-            [
-                'kategori' => 'Lighting',
-                'nama_alat' => 'Aputure 300d II LED + Softbox',
-                'harga_sewa' => 195000,
-                'stok' => 4,
-                'deskripsi' => 'Lampu COB LED daylight 5500K output tinggi dengan kontrol Sidus Link dan softbox 90cm.',
-                'gambar' => $alatImages[5],
-                'spek' => [
-                    ['spek' => 'Output Daya 350W COB LED', 'iconspek' => 'bi-lightbulb', 'satuan' => '350 W'],
-                    ['spek' => 'Color Accuracy CRI 96+', 'iconspek' => 'bi-palette', 'satuan' => 'CRI 96+'],
-                    ['spek' => 'Bowens Mount Universal', 'iconspek' => 'bi-gear', 'satuan' => 'Bowens'],
-                ],
-            ],
-            [
-                'kategori' => 'Drone & Gimbal',
-                'nama_alat' => 'DJI RS 3 Pro Gimbal Stabilizer',
-                'harga_sewa' => 150000,
-                'stok' => 5,
-                'deskripsi' => 'Gimbal 3-axis carbon fiber dengan payload hingga 4.5 kg untuk setup kamera sinema.',
-                'gambar' => $alatImages[0],
-                'spek' => [
-                    ['spek' => 'Payload Maksimal 4.5 kg', 'iconspek' => 'bi-speedometer', 'satuan' => '4.5 kg'],
-                    ['spek' => 'Automated Axis Locks', 'iconspek' => 'bi-lock', 'satuan' => 'Auto'],
-                    ['spek' => 'Daya Tahan Baterai 12 Jam', 'iconspek' => 'bi-battery-charging', 'satuan' => '12 Jam'],
-                ],
-            ],
-            [
-                'kategori' => 'Drone & Gimbal',
-                'nama_alat' => 'DJI Mavic 3 Classic Fly More',
-                'harga_sewa' => 320000,
-                'stok' => 3,
-                'deskripsi' => 'Drone kamera Hasselblad 4/3 CMOS 5.1K dengan 3 baterai dan ND filter lengkap.',
-                'gambar' => $alatImages[2],
-                'spek' => [
-                    ['spek' => 'Sensor Hasselblad 4/3 CMOS', 'iconspek' => 'bi-camera', 'satuan' => '20 MP'],
-                    ['spek' => 'Waktu Terbang per Baterai', 'iconspek' => 'bi-clock', 'satuan' => '46 Menit'],
-                    ['spek' => 'Transmisi Video O3+', 'iconspek' => 'bi-wifi', 'satuan' => '15 km'],
-                ],
-            ],
-            [
-                'kategori' => 'Tripod & Rig',
-                'nama_alat' => 'Manfrotto 502AH Video Tripod',
-                'harga_sewa' => 85000,
-                'stok' => 8,
-                'deskripsi' => 'Tripod video fluid head kokoh untuk pergerakan pan dan tilt yang halus.',
-                'gambar' => $alatImages[3],
-                'spek' => [
-                    ['spek' => 'Tinggi Maksimal 171 cm', 'iconspek' => 'bi-arrows-vertical', 'satuan' => '171 cm'],
-                    ['spek' => 'Beban Maksimal 7 kg', 'iconspek' => 'bi-box', 'satuan' => '7 kg'],
-                    ['spek' => 'Fluid Drag System', 'iconspek' => 'bi-sliders', 'satuan' => 'Fluid'],
-                ],
-            ],
-            [
-                'kategori' => 'Lighting',
-                'nama_alat' => 'Godox AD400Pro Flash Outdoor',
-                'harga_sewa' => 165000,
-                'stok' => 4,
-                'deskripsi' => 'Strobe portable 400Ws dengan TTL dan High-Speed Sync hingga 1/8000s.',
-                'gambar' => $alatImages[5],
-                'spek' => [
-                    ['spek' => 'Power Output 400Ws', 'iconspek' => 'bi-lightning', 'satuan' => '400 Ws'],
-                    ['spek' => 'Recycle Time 0.01-1s', 'iconspek' => 'bi-stopwatch', 'satuan' => '1.0 s'],
-                    ['spek' => 'Baterai Lithium 390x Flash', 'iconspek' => 'bi-battery-full', 'satuan' => '390x'],
-                ],
-            ],
+            // Bakery & Kue (10 items: 5 mixer + 5 oven)
+            ['Bakery & Kue', 'Planetary Mixer 20 Liter Sinmag', 185000, 4, 'alat/prod_mixer_1.jpg', 'Mixer planetary kapasitas 20L dengan 3 pengaduk (whisk, beater, hook) untuk adonan roti, kue, dan krim.', '20 Liter', '1100 Watt', '3 Speed'],
+            ['Bakery & Kue', 'Spiral Dough Mixer 30 Kg Fomac', 240000, 3, 'alat/prod_mixer_2.jpg', 'Mixer spiral heavy duty khusus adonan kalis roti manis, pizza, dan donat skala produksi.', '30 Kg', '1500 Watt', '2 Speed'],
+            ['Bakery & Kue', 'Planetary Mixer 10 Liter Getra', 135000, 5, 'alat/prod_mixer_3.jpg', 'Mixer meja 10L stainless steel food grade, cocok untuk UMKM bakery dan pastry.', '10 Liter', '600 Watt', '3 Speed'],
+            ['Bakery & Kue', 'Horizontal Dough Mixer 15 Kg', 165000, 3, 'alat/prod_mixer_4.jpg', 'Mesin pengaduk adonan horizontal untuk mie, kulit pastel, dan kerupuk.', '15 Kg', '1100 Watt', 'Stainless'],
+            ['Bakery & Kue', 'Heavy Duty Spiral Mixer 50 Liter', 310000, 2, 'alat/prod_mixer_5.jpg', 'Mesin pengaduk adonan kapasitas industri 50L dengan timer otomatis dan pelindung mangkuk.', '50 Liter', '2200 Watt', 'Auto Timer'],
+            ['Bakery & Kue', 'Oven Deck Gas 2 Dek 4 Loyang', 290000, 3, 'alat/prod_oven_1.jpg', 'Oven deck gas dengan pengatur suhu digital atas-bawah independen untuk hasil panggangan merata.', '4 Loyang', 'Gas LPG', '300°C Max'],
+            ['Bakery & Kue', 'Convection Oven 5 Tray Listrik', 260000, 4, 'alat/prod_oven_2.jpg', 'Oven konveksi dengan sirkulasi udara panas merata, ideal untuk cookies, croissant, dan puff pastry.', '5 Tray', '4500 Watt', 'Sirkulasi Kipas'],
+            ['Bakery & Kue', 'Oven Deck Gas 1 Dek 2 Loyang', 195000, 5, 'alat/prod_oven_3.jpg', 'Oven deck compact kapasitas 2 loyang standar 40x60cm untuk produksi harian.', '2 Loyang', 'Gas LPG', 'Digital Control'],
+            ['Bakery & Kue', 'Rotary Rack Oven 16 Tray', 450000, 2, 'alat/prod_oven_4.jpg', 'Oven rak putar kapasitas besar 16 loyang untuk produksi roti massal dan katering.', '16 Tray', 'Gas / Diesel', 'Rotary Rack'],
+            ['Bakery & Kue', 'Combi Steamer Oven Komersial', 380000, 2, 'alat/prod_oven_5.jpg', 'Oven multifungsi kombinasi uap dan panggang untuk bakery dan dapur restoran.', '6 Tray', '6000 Watt', 'Steam + Bake'],
+
+            // Kopi & Minuman (5 items: 5 espresso)
+            ['Kopi & Minuman', 'Mesin Espresso 2 Group Nuova Simonelli', 420000, 3, 'alat/prod_espresso_1.jpg', 'Mesin kopi espresso 2 group boiler besar untuk event bazar, pameran, dan coffee shop pop-up.', '2 Group', '3200 Watt', '11 Liter'],
+            ['Kopi & Minuman', 'Mesin Espresso 1 Group La Marzocco', 350000, 4, 'alat/prod_espresso_2.jpg', 'Mesin espresso single group dengan dual boiler PID control untuk ekstraksi konsisten.', '1 Group', '2200 Watt', 'Dual Boiler'],
+            ['Kopi & Minuman', 'Semi-Auto Espresso Machine Commercial', 250000, 4, 'alat/prod_espresso_3.jpg', 'Mesin espresso komersial lengkap dengan steam wand kuat untuk latte art.', '1 Group', '1850 Watt', '15 Bar'],
+            ['Kopi & Minuman', 'Mesin Kopi Espresso 2 Group Astoria', 390000, 2, 'alat/prod_espresso_4.jpg', 'Mesin espresso Italian-made dengan volumetric dosing otomatis untuk baristas.', '2 Group', '3400 Watt', 'Volumetric'],
+            ['Kopi & Minuman', 'Super Automatic Coffee Machine', 280000, 3, 'alat/prod_espresso_5.jpg', 'Mesin kopi otomatis one-touch dengan grinder built-in untuk seminar dan kantor.', 'Auto Grinder', '1450 Watt', 'Touchscreen'],
+
+            // Konveksi & Tekstil (5 items: 5 sewing)
+            ['Konveksi & Tekstil', 'Mesin Jahit High Speed Juki DDL-8700', 95000, 8, 'alat/prod_sewing_1.jpg', 'Mesin jahit jarum 1 high speed dengan motor servo hemat listrik untuk produksi garmen.', '5500 spm', 'Servo 550W', 'Jarum 1'],
+            ['Konveksi & Tekstil', 'Mesin Obras Benang 4 Jack E4', 110000, 6, 'alat/prod_sewing_2.jpg', 'Mesin obras 4 benang direct drive dengan lampu LED dan kecepatan tinggi.', '4 Benang', 'Servo 550W', '6000 spm'],
+            ['Konveksi & Tekstil', 'Mesin Overdeck / Kamput Industri', 125000, 4, 'alat/prod_sewing_3.jpg', 'Mesin jahit overdeck 3 jarum untuk kelim kaos, celana, dan pakaian olahraga.', '3 Jarum', 'Servo 550W', 'Flatbed'],
+            ['Konveksi & Tekstil', 'Mesin Jahit Walking Foot Heavy Duty', 145000, 3, 'alat/prod_sewing_4.jpg', 'Mesin jahit bahan tebal seperti kulit sintetis, kanvas, tas, dan terpal.', 'Heavy Duty', '750 Watt', 'Walking Foot'],
+            ['Konveksi & Tekstil', 'Mesin Bordir Komputer 1 Kepala', 340000, 2, 'alat/prod_sewing_5.jpg', 'Mesin bordir komputer 12 jarum warna dengan area bordir luas untuk seragam dan topi.', '12 Jarum', '400 Watt', 'USB Pattern'],
+
+            // Dapur Komersial (5 items: 5 stove)
+            ['Dapur Komersial', 'Kompor Gas 4 Tungku Commercial Range', 175000, 5, 'alat/prod_stove_1.jpg', 'Kompor restoran 4 tungku heavy duty bahan stainless steel dengan pemantik otomatis.', '4 Tungku', 'Gas LPG', 'Stainless 304'],
+            ['Dapur Komersial', 'Kwali Range 2 Burner High Pressure', 210000, 4, 'alat/prod_stove_2.jpg', 'Kompor wok tekanan tinggi 2 tungku dengan kran air pendingin untuk masakan cepat.', '2 Burner', 'High Pressure', 'Cast Iron'],
+            ['Dapur Komersial', 'Gas Flat Griddle 60cm Komersial', 140000, 5, 'alat/prod_stove_3.jpg', 'Pemanggang plat datar tebal untuk burger, steak, teppanyaki, dan martabak.', '60 x 50 cm', 'Gas LPG', 'Plat 10mm'],
+            ['Dapur Komersial', 'Gas Open Burner 6 Tungku + Oven', 295000, 2, 'alat/prod_stove_4.jpg', 'Kompor 6 tungku komersial terintegrasi oven bawah untuk dapur hotel dan katering.', '6 Tungku', 'Gas LPG', 'Built-in Oven'],
+            ['Dapur Komersial', 'Stock Pot Stove Low Pressure', 115000, 6, 'alat/prod_stove_5.jpg', 'Kompor pendek khusus panci besar 50-100L untuk merebus kaldu, soto, dan bakso.', '1 Tungku', 'Low Pressure', 'Beban 120 Kg'],
+
+            // Kemasan & Packaging (5 items: 5 packaging)
+            ['Kemasan & Packaging', 'Vacuum Sealer Chamber DZ-400', 160000, 5, 'alat/prod_packaging_1.jpg', 'Mesin vakum kemasan makanan basah maupun kering dengan ruang chamber luas.', 'Chamber 40cm', '900 Watt', 'Double Seal'],
+            ['Kemasan & Packaging', 'Continuous Band Sealer + Coding', 110000, 6, 'alat/prod_packaging_2.jpg', 'Mesin segel plastik berjalan otomatis dilengkapi cetak tanggal kadaluarsa.', '12 m/menit', '550 Watt', 'Ink Coding'],
+            ['Kemasan & Packaging', 'Double Chamber Vacuum Machine', 285000, 2, 'alat/prod_packaging_3.jpg', 'Mesin vakum 2 ruang kerja bergantian untuk mempercepat produksi frozen food.', '2 Chamber', '1800 Watt', 'Stainless'],
+            ['Kemasan & Packaging', 'Mesin Cup Sealer Otomatis Digital', 95000, 7, 'alat/prod_packaging_4.jpg', 'Mesin press tutup gelas plastik otomatis dengan sensor plastik dan counter.', '400 cup/jam', '360 Watt', 'Auto Sensor'],
+            ['Kemasan & Packaging', 'Shrink Tunnel Packaging Machine', 220000, 3, 'alat/prod_packaging_5.jpg', 'Mesin pemanas plastik segel botol dan dus produk agar rapi dan kedap udara.', 'Conveyor', '4500 Watt', 'Tunnel 40x20'],
+
+            // Bengkel & Workshop (20 items: 5 welding + 5 compressor + 5 generator + 3 lathe + 2 cnc)
+            ['Bengkel & Workshop', 'Mesin Las Inverter MMA 200A', 95000, 6, 'alat/prod_welding_1.jpg', 'Mesin las listrik inverter 200 Ampere portabel untuk pengelasan besi dan baja ringan.', '200 Ampere', '1300 Watt', 'IGBT Inverter'],
+            ['Bengkel & Workshop', 'Mesin Las MIG/MAG CO2 250A', 185000, 4, 'alat/prod_welding_2.jpg', 'Mesin las kawat MIG tanpa/dengan gas CO2 untuk fabrikasi pagar, kanopi, dan rangka.', '250 Ampere', '3 Phase / 220V', 'Wire Feeder'],
+            ['Bengkel & Workshop', 'Mesin Las TIG Argon Stainless 200A', 175000, 3, 'alat/prod_welding_3.jpg', 'Mesin las TIG khusus pengelasan presisi stainless steel dan aluminium tipis.', '200 Ampere', 'Pulse TIG', 'Gas Argon'],
+            ['Bengkel & Workshop', 'Mesin Las Listrik 400A Heavy Duty', 260000, 2, 'alat/prod_welding_4.jpg', 'Mesin las konstruksi kapasitas besar untuk kawat las 4.0mm - 5.0mm nonstop.', '400 Ampere', '380V 3-Phase', 'Duty 80%'],
+            ['Bengkel & Workshop', 'Spot Welding Machine / Las Titik', 155000, 3, 'alat/prod_welding_5.jpg', 'Mesin las titik untuk penyambungan plat tipis, rak besi, dan baterai pack.', 'Spot Weld', '2200 Watt', 'Timer Digital'],
+            ['Bengkel & Workshop', 'Kompresor Angin Piston 2 HP 100L', 120000, 5, 'alat/prod_compressor_1.jpg', 'Kompresor udara tabung 100 liter untuk pengecatan duco, airbrush, dan bengkel.', '100 Liter', '2 HP / 1500W', '8 Bar'],
+            ['Bengkel & Workshop', 'Kompresor Silent Oil-Less 50L', 110000, 6, 'alat/prod_compressor_2.jpg', 'Kompresor bebas oli suara senyap, cocok untuk klinik, studio, dan pengecatan indoor.', '50 Liter', 'Oil-Less', '62 dB'],
+            ['Bengkel & Workshop', 'Kompresor Angin 3 HP 150L Belt Drive', 165000, 3, 'alat/prod_compressor_3.jpg', 'Kompresor tenaga besar untuk penggerak impact wrench dan spray gun industri.', '150 Liter', '3 HP / 2200W', '10 Bar'],
+            ['Bengkel & Workshop', 'Screw Air Compressor 10 HP', 420000, 2, 'alat/prod_compressor_4.jpg', 'Kompresor screw kontinyu 24 jam untuk kebutuhan angin pabrik dan workshop besar.', '10 HP', '7500 Watt', 'Continuous'],
+            ['Bengkel & Workshop', 'Kompresor Portable Direct 24L', 75000, 8, 'alat/prod_compressor_5.jpg', 'Kompresor angin ringkas beroda untuk pengerjaan lapangan dan furniture.', '24 Liter', '1 HP / 750W', '8 Bar'],
+            ['Bengkel & Workshop', 'Genset Silent Bensin 5000 Watt', 275000, 4, 'alat/prod_generator_1.jpg', 'Generator listrik peredam suara 5000W dengan starter elektrik untuk event dan backup usaha.', '5000 Watt', 'Bensin 4-Tak', 'Electric Start'],
+            ['Bengkel & Workshop', 'Genset Inverter Portable 2200W', 180000, 5, 'alat/prod_generator_2.jpg', 'Genset inverter gelombang sinus murni aman untuk peralatan elektronik sensitif.', '2200 Watt', 'Pure Sine', 'Low Noise'],
+            ['Bengkel & Workshop', 'Genset Solar Diesel 10 kVA Silent', 520000, 2, 'alat/prod_generator_3.jpg', 'Genset diesel kapasitas besar 10.000VA untuk proyek konstruksi dan panggung acara.', '10 kVA', 'Solar Diesel', '1/3 Phase'],
+            ['Bengkel & Workshop', 'Genset Open Frame 7000 Watt', 250000, 3, 'alat/prod_generator_4.jpg', 'Generator rangka terbuka tangguh untuk alat proyek seperti gerinda, bor, dan las.', '7000 Watt', 'Bensin 25L', 'AVR Stabilizer'],
+            ['Bengkel & Workshop', 'Genset Portable 3500W + Roda', 195000, 4, 'alat/prod_generator_5.jpg', 'Genset praktis dengan handle dorong dan roda untuk bazar UMKM dan food truck.', '3500 Watt', 'Bensin 15L', '220V AC'],
+            ['Bengkel & Workshop', 'Mesin CNC Router Kayu 1325', 480000, 2, 'alat/prod_lathe_1.jpg', 'Mesin CNC router meja 130x250cm untuk ukir kayu, MDF, PVC, dan akrilik.', '130x250 cm', 'Spindle 3kW', 'Mach3 / DSP'],
+            ['Bengkel & Workshop', 'Mesin Bubut Kayu & Logam Mini', 190000, 3, 'alat/prod_lathe_2.jpg', 'Mesin bubut presisi benchtop dengan pengatur kecepatan variabel.', '750 mm', '1100 Watt', 'Variable Speed'],
+            ['Bengkel & Workshop', 'Mesin CNC Milling 3-Axis Presisi', 510000, 2, 'alat/prod_lathe_3.jpg', 'Mesin milling CNC 3-axis untuk pembuatan part aluminium, kuningan, dan cetakan.', '3 Axis', '2200 Watt', '0.02mm Acc'],
+            ['Bengkel & Workshop', 'Mesin CNC Plasma Cutting Plat Besi', 450000, 2, 'alat/prod_cnc_1.jpg', 'Mesin potong plat besi otomatis berbasis CNC untuk ornamen pagar dan komponen mesin.', '150x300 cm', 'Plasma 100A', 'Auto Torch'],
+            ['Bengkel & Workshop', 'Mesin CNC Engraving & Laser CO2', 320000, 3, 'alat/prod_cnc_2.jpg', 'Mesin grafir dan potong akrilik, kulit, serta kayu tipis untuk merchandise dan packaging.', '90x60 cm', 'Laser 100W', 'Ruida Control'],
         ];
 
         $alats = [];
         foreach ($alatData as $idx => $item) {
+            [$katName, $namaAlat, $harga, $stok, $gambar, $deskripsi, $sp1, $sp2, $sp3] = $item;
             $alat = Alat::create([
-                'idkategori' => $kategoris[$item['kategori']]->id_kategori,
-                'nama_alat' => $item['nama_alat'],
-                'harga_sewa' => $item['harga_sewa'],
-                'stok' => $item['stok'],
+                'idkategori' => $kategoris[$katName]->id_kategori,
+                'nama_alat' => $namaAlat,
+                'harga_sewa' => $harga,
+                'stok' => $stok,
                 'status' => 'tersedia',
-                'deskripsi' => $item['deskripsi'],
-                'gambar' => $item['gambar'],
+                'deskripsi' => $deskripsi,
+                'gambar' => $gambar,
             ]);
 
-            foreach ($item['spek'] as $sp) {
-                Spesifikasi::create([
-                    'idalat' => $alat->idalat,
-                    'spek' => $sp['spek'],
-                    'iconspek' => $sp['iconspek'],
-                    'satuan' => $sp['satuan'],
-                ]);
-            }
+            Spesifikasi::create(['idalat' => $alat->idalat, 'spek' => 'Kapasitas / Ukuran', 'iconspek' => 'bi-box', 'satuan' => $sp1]);
+            Spesifikasi::create(['idalat' => $alat->idalat, 'spek' => 'Daya / Sumber Tenaga', 'iconspek' => 'bi-lightning', 'satuan' => $sp2]);
+            Spesifikasi::create(['idalat' => $alat->idalat, 'spek' => 'Fitur Utama', 'iconspek' => 'bi-gear', 'satuan' => $sp3]);
 
-            FotoDetail::create([
-                'idalat' => $alat->idalat,
-                'fotodetail' => $alatImages[($idx + 1) % count($alatImages)],
-            ]);
-            FotoDetail::create([
-                'idalat' => $alat->idalat,
-                'fotodetail' => $alatImages[($idx + 2) % count($alatImages)],
-            ]);
-
-            $alats[] = $alat;
-        }
-
-        $variants = ['Pro', 'Plus', 'Studio Kit', 'Event Pack', 'Combo'];
-        for ($i = count($alats); $i < 50; $i++) {
-            $base = $alatData[$i % count($alatData)];
-            $variant = $variants[$i % count($variants)];
-            $alat = Alat::create([
-                'idkategori' => $kategoris[$base['kategori']]->id_kategori,
-                'nama_alat' => $base['nama_alat'] . ' ' . $variant . ' #' . ($i + 1),
-                'harga_sewa' => $base['harga_sewa'] + (($i % 5) * 15000),
-                'stok' => 2 + ($i % 6),
-                'status' => 'tersedia',
-                'deskripsi' => $base['deskripsi'],
-                'gambar' => $alatImages[$i % count($alatImages)],
-            ]);
-
-            foreach ($base['spek'] as $sp) {
-                Spesifikasi::create([
-                    'idalat' => $alat->idalat,
-                    'spek' => $sp['spek'],
-                    'iconspek' => $sp['iconspek'],
-                    'satuan' => $sp['satuan'],
-                ]);
-            }
-
-            FotoDetail::create([
-                'idalat' => $alat->idalat,
-                'fotodetail' => $alatImages[($i + 1) % count($alatImages)],
-            ]);
+            FotoDetail::create(['idalat' => $alat->idalat, 'fotodetail' => $gambar]);
 
             $alats[] = $alat;
         }
 
         $today = Carbon::today();
+        $customers = [$customerMain, $customer2, $customer3];
+        $statuses = ['selesai', 'disewa', 'pending'];
+        $metodes = ['Ambil Sendiri', 'Diantar Kurir'];
 
-        // 1. Transaksi Selesai (Customer utama)
-        $sewa1 = Penyewaan::create([
-            'iduser' => $customerMain->id_user,
-            'tanggal_mulai' => $today->copy()->subDays(10)->toDateString(),
-            'tanggal_selesai' => $today->copy()->subDays(8)->toDateString(),
-            'durasi' => 2,
-            'metode_pengiriman' => 'Ambil Sendiri',
-            'alamat_sewa' => $customerMain->alamat,
-            'ongkir' => 0,
-            'total_biaya' => ($alats[0]->harga_sewa + $alats[2]->harga_sewa) * 2,
-            'status' => 'selesai',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa1->idsewa,
-            'idalat' => $alats[0]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[0]->harga_sewa,
-            'subtotal' => $alats[0]->harga_sewa * 2,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa1->idsewa,
-            'idalat' => $alats[2]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[2]->harga_sewa,
-            'subtotal' => $alats[2]->harga_sewa * 2,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
-        Pengembalian::create([
-            'id_sewa' => $sewa1->idsewa,
-            'tanggal_kembali' => $today->copy()->subDays(8)->setTime(16, 30),
-            'kondisi' => 'baik',
-            'keterlambatan_hari' => 0,
-            'denda_per_hari' => 0,
-            'denda_kerusakan' => 0,
-            'total_denda' => 0,
-            'catatan_admin' => 'Alat lengkap dan bersih.',
-            'status' => 'selesai',
-            'metode_kembali' => 'Ambil Sendiri',
-        ]);
+        for ($t = 0; $t < 15; $t++) {
+            $cust = $customers[$t % count($customers)];
+            $status = $statuses[$t % count($statuses)];
+            $metode = $metodes[$t % 2];
+            $ongkir = $metode === 'Diantar Kurir' ? 25000 : 0;
+            $durasi = 2 + ($t % 4);
+            $alatItem = $alats[($t * 3) % count($alats)];
+            $mulai = $status === 'pending'
+                ? $today->copy()->addDays(1 + ($t % 3))
+                : $today->copy()->subDays(2 + $t);
+            $selesai = $mulai->copy()->addDays($durasi);
 
-        // 2. Transaksi Sedang Disewa (Customer utama)
-        $sewa2 = Penyewaan::create([
-            'iduser' => $customerMain->id_user,
-            'tanggal_mulai' => $today->copy()->subDays(1)->toDateString(),
-            'tanggal_selesai' => $today->copy()->addDays(2)->toDateString(),
-            'durasi' => 3,
-            'metode_pengiriman' => 'Diantar Kurir',
-            'alamat_sewa' => $customerMain->alamat,
-            'ongkir' => 25000,
-            'total_biaya' => ($alats[4]->harga_sewa * 3) + 25000,
-            'status' => 'disewa',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa2->idsewa,
-            'idalat' => $alats[4]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[4]->harga_sewa,
-            'subtotal' => $alats[4]->harga_sewa * 3,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
+            $sewa = Penyewaan::create([
+                'iduser' => $cust->id_user,
+                'tanggal_mulai' => $mulai->toDateString(),
+                'tanggal_selesai' => $selesai->toDateString(),
+                'durasi' => $durasi,
+                'metode_pengiriman' => $metode,
+                'alamat_sewa' => $cust->alamat,
+                'ongkir' => $ongkir,
+                'total_biaya' => ($alatItem->harga_sewa * $durasi) + $ongkir,
+                'status' => $status,
+            ]);
 
-        // 3. Transaksi Pending (Customer utama)
-        $sewa3 = Penyewaan::create([
-            'iduser' => $customerMain->id_user,
-            'tanggal_mulai' => $today->copy()->addDays(1)->toDateString(),
-            'tanggal_selesai' => $today->copy()->addDays(3)->toDateString(),
-            'durasi' => 2,
-            'metode_pengiriman' => 'Ambil Sendiri',
-            'alamat_sewa' => $customerMain->alamat,
-            'ongkir' => 0,
-            'total_biaya' => $alats[7]->harga_sewa * 2,
-            'status' => 'pending',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa3->idsewa,
-            'idalat' => $alats[7]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[7]->harga_sewa,
-            'subtotal' => $alats[7]->harga_sewa * 2,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
+            PenyewaanDetail::create([
+                'idsewa' => $sewa->idsewa,
+                'idalat' => $alatItem->idalat,
+                'jumlah' => 1,
+                'harga' => $alatItem->harga_sewa,
+                'subtotal' => $alatItem->harga_sewa * $durasi,
+                'gambar_ktp' => 'uploads/ktp_demo.jpg',
+            ]);
 
-        // 4. Transaksi Selesai dengan Denda (Customer 2)
-        $sewa4 = Penyewaan::create([
-            'iduser' => $customer2->id_user,
-            'tanggal_mulai' => $today->copy()->subDays(7)->toDateString(),
-            'tanggal_selesai' => $today->copy()->subDays(5)->toDateString(),
-            'durasi' => 2,
-            'metode_pengiriman' => 'Diantar Kurir',
-            'alamat_sewa' => $customer2->alamat,
-            'ongkir' => 20000,
-            'total_biaya' => ($alats[5]->harga_sewa * 2) + 20000,
-            'status' => 'selesai',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa4->idsewa,
-            'idalat' => $alats[5]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[5]->harga_sewa,
-            'subtotal' => $alats[5]->harga_sewa * 2,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
-        Pengembalian::create([
-            'id_sewa' => $sewa4->idsewa,
-            'tanggal_kembali' => $today->copy()->subDays(4)->setTime(11, 0),
-            'kondisi' => 'baik',
-            'keterlambatan_hari' => 1,
-            'denda_per_hari' => 50000,
-            'denda_kerusakan' => 0,
-            'total_denda' => 50000,
-            'catatan_admin' => 'Terlambat 1 hari, denda telah dilunasi.',
-            'status' => 'selesai',
-            'metode_kembali' => 'Diantar Kurir',
-        ]);
-
-        // 5. Transaksi Disewa (Customer 3)
-        $sewa5 = Penyewaan::create([
-            'iduser' => $customer3->id_user,
-            'tanggal_mulai' => $today->toDateString(),
-            'tanggal_selesai' => $today->copy()->addDays(2)->toDateString(),
-            'durasi' => 2,
-            'metode_pengiriman' => 'Ambil Sendiri',
-            'alamat_sewa' => $customer3->alamat,
-            'ongkir' => 0,
-            'total_biaya' => $alats[1]->harga_sewa * 2,
-            'status' => 'disewa',
-        ]);
-        PenyewaanDetail::create([
-            'idsewa' => $sewa5->idsewa,
-            'idalat' => $alats[1]->idalat,
-            'jumlah' => 1,
-            'harga' => $alats[1]->harga_sewa,
-            'subtotal' => $alats[1]->harga_sewa * 2,
-            'gambar_ktp' => 'uploads/ktp_demo.jpg',
-        ]);
+            if ($status === 'selesai') {
+                $telat = ($t % 6 === 0) ? 1 : 0;
+                Pengembalian::create([
+                    'id_sewa' => $sewa->idsewa,
+                    'tanggal_kembali' => $selesai->copy()->addDays($telat)->setTime(15, 0),
+                    'kondisi' => 'baik',
+                    'keterlambatan_hari' => $telat,
+                    'denda_per_hari' => $telat > 0 ? 50000 : 0,
+                    'denda_kerusakan' => 0,
+                    'total_denda' => $telat * 50000,
+                    'catatan_admin' => $telat > 0 ? 'Terlambat 1 hari, denda telah dilunasi.' : 'Alat lengkap dan berfungsi normal.',
+                    'status' => 'selesai',
+                    'metode_kembali' => $metode,
+                ]);
+            }
+        }
     }
 }
