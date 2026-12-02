@@ -126,6 +126,15 @@
                 </button>
             </form>
 
+            <div class="mt-6 pt-5 border-t border-slate-200">
+                <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider text-center mb-3">Atau Coba Langsung Mode Demo</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <a href="{{ route('demo.enter', ['role' => 'user']) }}" class="text-center py-2.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold border border-blue-200 transition">Customer</a>
+                    <a href="{{ route('demo.enter', ['role' => 'admin']) }}" class="text-center py-2.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold border border-slate-200 transition">Admin</a>
+                    <a href="{{ route('demo.enter', ['role' => 'owner']) }}" class="text-center py-2.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl text-xs font-bold border border-amber-200 transition">Owner</a>
+                </div>
+            </div>
+
             <div class="relative my-6">
                 <div class="absolute inset-0 flex items-center"><span class="w-full border-t border-slate-100"></span></div>
                 <div class="relative flex justify-center text-[10px] uppercase font-bold text-slate-400">

@@ -397,6 +397,7 @@
              lucide.createIcons();
         });
     </script>
+@include('components.demo-bar')
 </body>
 
 </html>

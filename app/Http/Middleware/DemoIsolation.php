@@ -15,11 +15,18 @@ class DemoIsolation
         $isDemoLocked = (bool) $request->session()->get('demo_locked', false) || $isDemoUser || $isDemoSession;
 
         if ($isDemoLocked && $request->is('login', 'register')) {
-            if (Auth::check()) {
-                return redirect()->route('home')->with('warning', 'Akses login dan register dinonaktifkan pada mode demo.');
+            return redirect()->route('home')->with('warning', 'Akses login dan register dinonaktifkan pada mode demo.');
+        }
+
+        if (($isDemoUser || $isDemoSession) && (
+            $request->is('profil/update')
+            || ($request->is('admin/admin-owner', 'admin/admin-owner/*') && ! $request->isMethod('get'))
+        )) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Fitur ini dinonaktifkan pada Mode Demo.'], 403);
             }
 
-            return redirect()->route('home')->with('warning', 'Akses login dan register dinonaktifkan pada mode demo.');
+            return redirect()->back()->with('warning', 'Fitur ini dinonaktifkan pada Mode Demo.');
         }
 
         return $next($request);
